@@ -75,8 +75,7 @@ const navItems = [
   const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
   // Pastikan nilai theme hanya light atau dark
-  const initialTheme: Theme =
-    savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredDark ? "dark" : "light";
+  const initialTheme: Theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
 
   document.documentElement.dataset.theme = initialTheme;
 
