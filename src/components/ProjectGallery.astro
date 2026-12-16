@@ -1,0 +1,206 @@
+---
+interface Project {
+  title: string;
+  images: string[];
+  description: string;
+}
+
+interface Props {
+  id: string;
+  projects: Project[];
+}
+
+const { id, projects } = Astro.props;
+---
+
+<div id={id} class="project-gallery">
+  <!-- Project Thumbnails -->
+  <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+    {projects.map((project) => (
+      <button
+        type="button"
+        class="project-thumb group text-left"
+        data-images={JSON.stringify(project.images)}
+        data-title={project.title}
+        data-description={project.description}
+        aria-label={`Lihat ${project.title}`}
+      >
+        <div class="overflow-hidden border-2 border-ink bg-paper shadow-[3px_3px_0px_#241812] transition-all group-hover:-translate-y-1 group-hover:shadow-[5px_5px_0px_#241812]">
+          <img src={project.images[0]} alt={project.title} class="aspect-[5/4] w-full object-cover" loading="lazy" />
+        </div>
+
+        <span class="mt-2 block text-xs font-bold">{project.title}</span>
+        <span class="text-[10px] opacity-60">{project.images.length} screenshots</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Lightbox -->
+  <dialog
+    id={`${id}-lightbox`}
+    class="m-auto w-[min(94vw,1000px)] max-w-none border-2 border-ink bg-[#f4ede2] p-0 text-ink shadow-[8px_8px_0px_#000]"
+  >
+    <div class="flex items-center justify-between border-b-2 border-ink p-4">
+      <div>
+        <h3 class="lightbox-title font-extrabold">Project Preview</h3>
+        <p class="lightbox-counter text-xs opacity-60"></p>
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-close border-2 border-ink bg-[#f4d35e] px-3 py-1 font-bold shadow-[2px_2px_0px_#241812]"
+        aria-label="Tutup preview"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="p-4">
+      <div class="relative">
+        <img src="" alt="" class="lightbox-image max-h-[65vh] w-full border-2 border-ink object-contain" />
+
+        <button
+          type="button"
+          class="lightbox-prev absolute left-2 top-1/2 -translate-y-1/2 border-2 border-ink bg-[#f4d35e] px-3 py-2 font-bold shadow-[3px_3px_0px_#241812]"
+          aria-label="Gambar sebelumnya"
+        >
+          ←
+        </button>
+
+        <button
+          type="button"
+          class="lightbox-next absolute right-2 top-1/2 -translate-y-1/2 border-2 border-ink bg-[#f4d35e] px-3 py-2 font-bold shadow-[3px_3px_0px_#241812]"
+          aria-label="Gambar berikutnya"
+        >
+          →
+        </button>
+      </div>
+
+      <p class="lightbox-description mt-3 text-sm"></p>
+      <div class="lightbox-dots mt-4 flex flex-wrap gap-2"></div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  // Initialize every project gallery independently
+  document.querySelectorAll<HTMLElement>(".project-gallery").forEach((gallery) => {
+    const dialog = gallery.querySelector<HTMLDialogElement>("dialog");
+    const image = gallery.querySelector<HTMLImageElement>(".lightbox-image");
+    const title = gallery.querySelector<HTMLElement>(".lightbox-title");
+    const description = gallery.querySelector<HTMLElement>(".lightbox-description");
+    const counter = gallery.querySelector<HTMLElement>(".lightbox-counter");
+    const dots = gallery.querySelector<HTMLElement>(".lightbox-dots");
+
+    const close = gallery.querySelector<HTMLButtonElement>(".lightbox-close");
+    const prev = gallery.querySelector<HTMLButtonElement>(".lightbox-prev");
+    const next = gallery.querySelector<HTMLButtonElement>(".lightbox-next");
+
+    if (!dialog || !image || !title || !description || !counter || !dots || !close || !prev || !next) {
+      return;
+    }
+
+    let images: string[] = [];
+    let currentIndex = 0;
+
+    function renderImage() {
+      if (!images.length || !image || !title || !counter || !dots || !prev || !next) {
+        return;
+      }
+
+      image.src = images[currentIndex];
+      image.alt = `${title.textContent} - Image ${currentIndex + 1}`;
+      counter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+      const hasMultipleImages = images.length > 1;
+
+      prev.disabled = !hasMultipleImages;
+      next.disabled = !hasMultipleImages;
+
+      prev.classList.toggle("opacity-30", !hasMultipleImages);
+      next.classList.toggle("opacity-30", !hasMultipleImages);
+
+      dots.innerHTML = "";
+
+      images.forEach((_, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = String(index + 1);
+        button.className =
+          "border-2 border-ink px-3 py-1 text-xs font-bold " + (index === currentIndex ? "bg-[#f4d35e]" : "bg-white");
+
+        button.setAttribute("aria-label", `Lihat gambar ${index + 1}`);
+        button.setAttribute("aria-current", String(index === currentIndex));
+
+        button.addEventListener("click", () => {
+          currentIndex = index;
+          renderImage();
+        });
+
+        dots.appendChild(button);
+      });
+    }
+
+    // Open lightbox when thumbnail is clicked
+    gallery.querySelectorAll<HTMLButtonElement>(".project-thumb").forEach((button) => {
+      button.addEventListener("click", () => {
+        try {
+          images = JSON.parse(button.dataset.images ?? "[]");
+        } catch {
+          images = [];
+        }
+
+        if (!images.length) return;
+
+        currentIndex = 0;
+        title.textContent = button.dataset.title ?? "Project Preview";
+        description.textContent = button.dataset.description ?? "";
+
+        renderImage();
+        dialog.showModal();
+      });
+    });
+
+    // Previous image
+    prev.addEventListener("click", () => {
+      if (images.length <= 1) return;
+
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      renderImage();
+    });
+
+    // Next image
+    next.addEventListener("click", () => {
+      if (images.length <= 1) return;
+
+      currentIndex = (currentIndex + 1) % images.length;
+      renderImage();
+    });
+
+    // Close button
+    close.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    // Close when clicking outside the dialog content
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    // Keyboard navigation
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" && images.length > 1) {
+        currentIndex = (currentIndex + 1) % images.length;
+        renderImage();
+      }
+
+      if (event.key === "ArrowLeft" && images.length > 1) {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        renderImage();
+      }
+    });
+  });
+</script>

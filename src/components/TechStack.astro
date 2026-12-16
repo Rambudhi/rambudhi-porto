@@ -1,0 +1,70 @@
+---
+const stacks = [
+  {
+    number: "01",
+    title: "Backend Development",
+    color: "bg-[#f4d35e]",
+    items: ["Golang", "Java", "PHP", ".NET", "REST API"],
+  },
+  {
+    number: "02",
+    title: "Database & Storage",
+    color: "bg-[#d6e0ff]",
+    items: ["PostgreSQL", "Oracle", "MongoDB", "Redis"],
+  },
+  {
+    number: "03",
+    title: "Message Broker",
+    color: "bg-[#f5c5b5]",
+    items: ["Apache Kafka", "RabbitMQ"],
+  },
+  {
+    number: "04",
+    title: "Tools & Infrastructure",
+    color: "bg-[#c9e4d3]",
+    items: ["Docker", "Git", "GitHub", "CI/CD"],
+  },
+  {
+    number: "05",
+    title: "Cloud & Services",
+    color: "bg-[#e7d5f5]",
+    items: ["Firebase", "Supabase", "MinIO"],
+  },
+];
+---
+
+<section id="stack" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+  <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p class="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-coral">// Technologies & Tools</p>
+      <h2 class="text-4xl font-extrabold tracking-tight md:text-6xl">
+        The Toolbox<span class="text-coral">.</span>
+      </h2>
+    </div>
+
+    <p class="max-w-md text-sm leading-relaxed text-ink/70 md:text-base">
+      Technologies and tools I use to build backend services, payment systems, and reliable applications.
+    </p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {stacks.map((stack) => (
+      <article
+        class={`group border-2 border-ink ${stack.color} p-6 shadow-[5px_5px_0px_#241812] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[9px_9px_0px_#241812]`}
+      >
+        <div class="mb-8 flex items-center justify-between">
+          <span class="font-mono text-sm font-bold">{stack.number}</span>
+          <span class="text-xl transition-transform group-hover:rotate-12">✳</span>
+        </div>
+
+        <h3 class="mb-5 text-xl font-extrabold">{stack.title}</h3>
+
+        <div class="flex flex-wrap gap-2">
+          {stack.items.map((item) => (
+            <span class="border border-ink bg-[#f4ede2] px-3 py-2 text-xs font-bold text-ink">{item}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,225 @@
+---
+import ProjectGallery from "./ProjectGallery.astro";
+
+const experiences = [
+  {
+    number: "01",
+    company: "BNI",
+    employer: "PT Swadharma Duta Data (Vendor)",
+    role: "Senior IT Programmer",
+    period: "May 2026 — December 2026",
+    color: "bg-[#f4d35e]",
+    description: "Working on Core Banking Surrounding System within the Core Banking Center of Excellence.",
+    responsibilities: [
+      "Developing backend services using .NET 8/10.",
+      "Working with Oracle Database and Entity Framework Core.",
+      "Supporting branch and eForm-related application services.",
+    ],
+    technologies: [".NET 8/10", "C#", "Oracle", "LINQ", "Git"],
+    projects: [
+      {
+        title: "Branch Services",
+        images: ["/images/projects/bni/branch-services.webp"],
+        description: "Backend services supporting branch related applications.",
+      },
+      {
+        title: "eForm Services",
+        images: ["/images/projects/bni/eform.webp"],
+        description: "Backend services for electronic form applications.",
+      },
+    ],
+  },
+  {
+    number: "02",
+    company: "PT GDC Multi Sarana",
+    employer: "GDCPay",
+    role: "Backend Engineer",
+    period: "Oct 2025 — Mar 2026",
+    type: "",
+    color: "bg-[#f5c5b5]",
+    description: "Contributed to the development of a new payment gateway engine and e-wallet system.",
+    responsibilities: [
+      "Developed wallet features for peer-to-peer transfers and transaction history.",
+      "Built payment gateway partner onboarding and registration modules.",
+      "Worked on backend services and supporting infrastructure.",
+    ],
+    technologies: ["Golang", "Echo", "PostgreSQL", "MongoDB", "Redis", "Kafka", "Docker"],
+    projects: [
+      {
+        title: "Dashboard User Admin GDC",
+        images: ["/images/projects/gdcpay/dashboardgdc.webp", "/images/projects/gdcpay/loginadminweb.webp"],
+        description: "New payment gateway engine and partner management features.",
+      },
+      {
+        title: "E-Wallet",
+        images: ["/images/projects/gdcpay/ewallet.webp"],
+        description: "Wallet peer-to-peer transfer and transaction history features.",
+      },
+    ],
+  },
+  {
+    number: "03",
+    company: "PT Mobile Sarana Sentosa",
+    employer: "Mobilecom",
+    role: "Senior Software Engineer",
+    period: "Jan 2021 — Oct 2025",
+    type: "",
+    color: "bg-[#d6e0ff]",
+    description: "Worked on payment gateway integrations",
+    responsibilities: [
+      "Integrated payment channels including Virtual Account and e-wallet services.",
+      "Worked with payment providers such as DOKU, Nicepay, and Netzme.",
+      "Developed user interfaces using React.js.",
+      "Enhanced export and import features for internal applications.",
+    ],
+    technologies: ["PHP", "React.js", "JavaScript", "REST API", "Payment Gateway"],
+    projects: [
+      {
+        title: "E-Wallet Integration MyUsk",
+        images: ["/images/projects/mobilecom/e-wallet-usk/e-wallet-myusk.webp"],
+        description: "Payment channel integration with third-party providers.",
+      },
+      {
+        title: "Paydia",
+        images: ["/images/projects/mobilecom/paydia.webp"],
+        description: "Internal payment product development and enhancements.",
+      },
+    ],
+  },
+
+  {
+    number: "04",
+    company: "PT. Logol Jakarta Mitraindo",
+    employer: "Paydia",
+    role: "Java Developer",
+    period: "Nov 2019 — Dec 2020",
+    type: "",
+    color: "bg-[#e7d5f5]",
+    description:
+      "Contributed to the development and integration of e-wallet services for Paydia, an internal payment platform, and supported enterprise web application development.",
+    responsibilities: [
+      "Built and integrated e-wallet services for Paydia using Java and SQL Server.",
+      "Developed and maintained web applications based on Functional Specification Documents (FSD).",
+      "Collaborated with global development teams across India and Singapore.",
+      "Supported production operations through SQL data analysis, troubleshooting, and coordination with Business Analysts and support teams.",
+    ],
+    technologies: ["Java", "Spring", "SQL Server", "JSP", "HTML", "CSS", "Git"],
+    projects: [],
+  },
+
+  {
+    number: "05",
+    company: "PT Berca Hardaya Perkasa",
+    employer: "ERP Development",
+    role: "Java Developer",
+    period: "Earlier Experience",
+    type: "",
+    color: "bg-[#c9e4d3]",
+    description: "Worked on ERP product development using the iDempiere platform.",
+    responsibilities: ["Contributed to ERP application development and customization."],
+    technologies: ["Java", "iDempiere", "ERP"],
+    projects: [
+      {
+        title: "Opus B",
+        images: ["/images/projects/berca/idempiere.webp"],
+        description: "ERP application development using the iDempiere platform.",
+      },
+    ],
+  },
+];
+---
+
+<section id="work-experience" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+  <!-- Section Heading -->
+  <div class="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p class="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-coral">// Career Journey</p>
+
+      <h2 class="text-4xl font-extrabold tracking-tight md:text-6xl">
+        Work Experience<span class="text-coral">.</span>
+      </h2>
+    </div>
+
+    <p class="max-w-md text-sm leading-relaxed text-ink/70 md:text-base">
+      My professional journey in software engineering, building backend services, payment systems, and enterprise
+      applications.
+    </p>
+  </div>
+
+  <!-- Experience Timeline -->
+  <div class="relative ml-2 border-l-2 border-ink pl-7 md:ml-5 md:pl-12">
+    {experiences.map((experience) => (
+      <article class="relative pb-14 last:pb-0">
+        <!-- Timeline Dot -->
+        <span class="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-2 border-ink bg-coral md:-left-[57px] md:h-5 md:w-5"></span>
+
+        <!-- Experience Card -->
+        <div class={`border-2 border-ink ${experience.color} p-5 shadow-[5px_5px_0px_#241812] md:p-7`}>
+          <!-- Company Header -->
+          <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="mb-2 font-mono text-xs font-bold tracking-wider">
+                {experience.number} / 04
+                <span class="mx-2 opacity-40">•</span>
+                {experience.period}
+              </p>
+
+              <h3 class="text-2xl font-extrabold md:text-3xl">{experience.role}</h3>
+
+              <p class="mt-2 font-bold">{experience.company}</p>
+
+              <p class="text-sm opacity-70">{experience.employer}</p>
+            </div>
+
+            {experience.type && (
+              <span class="w-fit border-2 border-ink bg-[#c9e4d3] px-3 py-1 font-mono text-xs font-bold">
+                {experience.type}
+              </span>
+            )}
+          </div>
+
+          <!-- Description -->
+          <p class="mb-6 max-w-3xl text-sm leading-relaxed md:text-base">{experience.description}</p>
+
+          <!-- Responsibilities -->
+          <div class="mb-7">
+            <h4 class="mb-3 font-mono text-xs font-bold uppercase tracking-wider">Key Contributions</h4>
+
+            <ul class="space-y-2 text-sm leading-relaxed">
+              {experience.responsibilities.map((item) => (
+                <li class="flex gap-2">
+                  <span class="font-bold">↳</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Project Gallery -->
+          {experience.projects.length > 0 && (
+            <div class="mb-7">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider">Selected Projects</h4>
+
+                <span class="text-xs opacity-60">Click image to preview ↗</span>
+              </div>
+
+              <ProjectGallery id={`gallery-${experience.number}`} projects={experience.projects} />
+            </div>
+          )}
+
+          <!-- Technologies -->
+          <div class="border-t-2 border-ink/20 pt-5">
+            <h4 class="mb-3 font-mono text-xs font-bold uppercase tracking-wider">Technologies & Tools</h4>
+
+            <div class="flex flex-wrap gap-2">
+              {experience.technologies.map((tech) => (
+                <span class="border border-ink bg-[#f4ede2] px-3 py-1.5 text-xs font-bold text-ink">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

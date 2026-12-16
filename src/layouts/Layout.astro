@@ -1,23 +1,41 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Rizky Ambudhi Mukti | Backend Engineer",
+	description = "Portfolio Rizky Ambudhi Mukti, Software Engineer yang berfokus pada backend development, Golang, Java, PHP, .NET, dan sistem fintech.",
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="id">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<meta name="description" content={description} />
+		<meta name="author" content="Rizky Ambudhi Mukti" />
+		<meta name="theme-color" content="#f4eedc" />
+
+		<title>{title}</title>
+
+		<link rel="icon" type="image/svg+xml" href="/rm.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
+		<slot name="head" />
 	</head>
-	<body>
+
+	<body class="min-h-screen bg-paper text-ink antialiased">
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

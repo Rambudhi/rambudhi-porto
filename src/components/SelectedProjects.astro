@@ -1,0 +1,78 @@
+---
+const projects = [
+  {
+    number: "01",
+    name: "Ngobrol Sama Tian",
+    category: "Platform Blog",
+    company: "Tian",
+    description: "A personal blog platform built with Next.js.",
+    technologies: ["Next.js"],
+    color: "bg-[#f4d35e]",
+    image: "/images/projects/selected/ngobrolsamatian.webp",
+    link: "https://ngobrolsamatian-six.vercel.app",
+  },
+];
+---
+
+<section id="projects" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+  <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p class="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-coral">// Selected Work</p>
+      <h2 class="text-4xl font-extrabold tracking-tight md:text-6xl">
+        Featured Projects<span class="text-coral">.</span>
+      </h2>
+      <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink/70 md:text-base">
+        A selection of backend systems and applications I've contributed to throughout my engineering journey.
+      </p>
+    </div>
+    <span class="w-fit border-2 border-ink bg-[#f4d35e] px-4 py-2 font-mono text-sm font-bold shadow-[3px_3px_0px_#241812]">
+      01 SELECTED PROJECTS
+    </span>
+  </div>
+
+  <div class="grid gap-7 md:grid-cols-2">
+    {projects.map((project) => (
+      <article class="group border-2 border-ink bg-paper shadow-[5px_5px_0px_#241812] transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#241812]">
+        <div class={`relative overflow-hidden border-b-2 border-ink ${project.color}`}>
+          <div class="absolute left-4 top-4 z-10 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs font-bold">
+            PROJECT {project.number}
+          </div>
+          <img
+            src={project.image}
+            alt={`${project.name} preview`}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-contain bg-white"
+          />
+        </div>
+
+        <div class="p-6 md:p-7">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold tracking-wider text-coral">{project.category}</span>
+            <span class="text-xs text-ink/60">{project.company}</span>
+          </div>
+
+          <h3 class="text-2xl font-extrabold md:text-3xl">{project.name}</h3>
+
+          <p class="mt-4 text-sm leading-relaxed text-ink/70">{project.description}</p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <span class="border border-ink bg-white px-3 py-1 font-mono text-xs font-bold">{tech}</span>
+            ))}
+          </div>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-7 inline-flex items-center gap-2 border-2 border-ink bg-ink px-5 py-3 text-sm font-bold text-paper shadow-[3px_3px_0px_#f4d35e] transition-all hover:-translate-y-1 hover:shadow-[5px_5px_0px_#f4d35e]"
+            >
+              Visit Website
+              <span>↗</span>
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

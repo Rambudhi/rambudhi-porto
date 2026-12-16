@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+    --color-paper: #f4ede2;
+    --color-ink: #241812;
+    --color-blue: #3154dc;
+    --color-yellow: #f4d35e;
+    --color-coral: #d93a20;
+    --color-soft: #f9d3c3;
+
+    --font-sans: "DM Sans", Arial, sans-serif;
+}
+
+:root {
+    color-scheme: light;
+    --color-paper: #f4ede2;
+    --color-ink: #241812;
+    --color-blue: #3154dc;
+    --color-yellow: #f4d35e;
+    --color-coral: #d93a20;
+    --color-soft: #f9d3c3;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #171412;
+    --color-ink: #f4ede2;
+    --color-blue: #8da5ff;
+    --color-yellow: #f4d35e;
+    --color-coral: #ff755e;
+    --color-soft: #49332d;
+}
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    ::selection {
+        background: var(--color-yellow);
+        color: #241812;
+    }
+}
+
+/* Status indicator */
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #80b99f;
+    animation: status-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes status-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgb(128 185 159 / 40%);
+    }
+
+    50% {
+        opacity: 0.35;
+        box-shadow: 0 0 0 6px rgb(128 185 159 / 0%);
+    }
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+.terminal-key {
+    color: #9fb9e3;
+}
+
+.terminal-string {
+    color: #80d6ad;
+}
+
+.terminal-number {
+    color: #f4d35e;
+}
+
+.terminal-boolean {
+    color: #ff9b85;
+}

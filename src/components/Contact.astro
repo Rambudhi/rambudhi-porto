@@ -1,0 +1,115 @@
+---
+const contacts = [
+  {
+    label: "Email",
+    value: "Send me an email",
+    href: "mailto:project.rambudhi@gmail.com",
+    icon: "✉",
+    color: "bg-[#f4d35e]",
+  },
+  {
+    label: "WhatsApp",
+    value: "Let's talk directly",
+    href: "https://wa.me/628985005829",
+    icon: "↗",
+    color: "bg-[#c9e4d3]",
+  },
+  {
+    label: "LinkedIn",
+    value: "Professional profile",
+    href: "https://www.linkedin.com/in/rizkyambudhi",
+    icon: "in",
+    color: "bg-[#d6e0ff]",
+  },
+  {
+    label: "GitHub",
+    value: "Explore my projects",
+    href: "https://github.com/rambudhi",
+    icon: "⌘",
+    color: "bg-[#f5c5b5]",
+  },
+];
+---
+
+<section id="contact" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+  <!-- Section Heading -->
+  <div class="mb-12">
+    <p class="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-coral">// Get In Touch</p>
+
+    <h2 class="text-4xl font-extrabold tracking-tight md:text-6xl">
+      Let's Work Together<span class="text-coral">.</span>
+    </h2>
+
+    <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink/70 md:text-base">
+      I'm open to discussing backend engineering opportunities, interesting projects, and collaborations. Feel free to
+      reach out!
+    </p>
+  </div>
+
+  <!-- Contact Cards -->
+  <div class="grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
+    <!-- Main Contact -->
+    <div class="border-2 border-ink bg-[#f4d35e] p-6 shadow-[6px_6px_0px_#241812] md:p-9">
+      <span class="inline-block border-2 border-ink bg-paper px-3 py-1 font-mono text-xs font-bold">
+        AVAILABLE FOR OPPORTUNITIES
+      </span>
+
+      <h3 class="mt-7 text-3xl font-extrabold leading-tight md:text-5xl">
+        Have a project
+        <br />
+        in mind?
+      </h3>
+
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-ink/80 md:text-base">
+        Let's discuss how I can contribute to your team and build reliable backend systems together.
+      </p>
+
+      <a
+        href="mailto:your-email@example.com"
+        class="mt-8 inline-flex items-center gap-3 border-2 border-ink bg-ink px-6 py-3 font-bold text-paper shadow-[4px_4px_0px_#fff] transition-transform hover:-translate-y-1"
+      >
+        Send Me an Email
+        <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Contact Links -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {contacts.map((contact) => (
+        <a
+          href={contact.href}
+          target={contact.label === "Email" ? undefined : "_blank"}
+          rel={contact.label === "Email" ? undefined : "noopener noreferrer"}
+          class={`flex min-h-36 flex-col justify-between border-2 border-ink ${contact.color} p-5 shadow-[4px_4px_0px_#241812] transition-transform hover:-translate-y-1 hover:shadow-[6px_6px_0px_#241812]`}
+        >
+          <div class="flex items-start justify-between">
+            <span class="text-2xl font-extrabold">{contact.icon}</span>
+            <span class="font-bold">↗</span>
+          </div>
+
+          <div>
+            <h4 class="font-extrabold">{contact.label}</h4>
+            <p class="mt-1 text-xs opacity-70">{contact.value}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Resume Download -->
+  <div class="mt-10 flex flex-col items-start justify-between gap-5 border-2 border-ink bg-paper p-5 shadow-[4px_4px_0px_#241812] sm:flex-row sm:items-center md:p-7">
+    <div>
+      <h3 class="text-xl font-extrabold">Want to know more about my experience?</h3>
+
+      <p class="mt-2 text-sm text-ink/70">Take a look at my resume for more details about my background and skills.</p>
+    </div>
+
+    <a
+      href="/Rizky-Ambudhi-Resume.pdf"
+      download
+      class="inline-flex shrink-0 items-center gap-2 border-2 border-ink bg-[#d6e0ff] px-5 py-3 text-sm font-bold shadow-[3px_3px_0px_#241812] transition-transform hover:-translate-y-1"
+    >
+      Download CV <span>↓</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+---
+const navItems = [
+  { label: "Proyek", href: "#proyek" },
+  { label: "Stack", href: "#stack" },
+  { label: "Work Experience", href: "#work-experience" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b-2 border-ink bg-paper">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+    <a href="#top" class="text-xl font-extrabold tracking-tight">
+      rambudhi.dev
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Navigasi utama">
+      {navItems.map((item) => (
+        <a href={item.href} class="text-sm font-medium opacity-75 transition hover:opacity-100">
+          {item.label}
+        </a>
+      ))}
+
+      <a
+        href="/Rizky-Ambudhi-Resume.pdf"
+        download
+        class="border-2 border-ink bg-yellow px-4 py-2 font-bold text-ink shadow-[3px_3px_0px_#241812] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+      >
+        Download CV
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Aktifkan dark mode"
+        class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-paper text-ink shadow-[3px_3px_0px_#241812] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+      >
+        <span id="theme-icon" aria-hidden="true">
+          ◐
+        </span>
+      </button>
+
+      <details class="relative md:hidden">
+        <summary class="cursor-pointer list-none border-2 border-ink bg-yellow px-3 py-2 font-bold text-ink">
+          Menu ☰
+        </summary>
+
+        <nav class="absolute right-0 top-full mt-3 flex min-w-48 flex-col border-2 border-ink bg-paper p-3 shadow-[4px_4px_0px_#241812]">
+          {navItems.map((item) => (
+            <a href={item.href} class="px-3 py-2 font-semibold hover:bg-yellow hover:text-ink">
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/cv.pdf"
+            download
+            class="mt-2 border-2 border-ink bg-yellow px-3 py-2 text-center font-bold text-ink"
+          >
+            Download CV ↗
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+  const icon = document.querySelector<HTMLElement>("#theme-icon");
+
+  type Theme = "light" | "dark";
+
+  const savedTheme = localStorage.getItem("theme");
+  const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  // Pastikan nilai theme hanya light atau dark
+  const initialTheme: Theme =
+    savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredDark ? "dark" : "light";
+
+  document.documentElement.dataset.theme = initialTheme;
+
+  function updateThemeButton(theme: Theme) {
+    if (icon) {
+      icon.textContent = theme === "dark" ? "☀" : "◐";
+    }
+
+    toggle?.setAttribute("aria-label", theme === "dark" ? "Aktifkan light mode" : "Aktifkan dark mode");
+  }
+
+  updateThemeButton(initialTheme);
+
+  toggle?.addEventListener("click", () => {
+    const nextTheme: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("theme", nextTheme);
+
+    updateThemeButton(nextTheme);
+  });
+</script>

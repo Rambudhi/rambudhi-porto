@@ -1,0 +1,196 @@
+<section id="top" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2">
+  <!-- LEFT: INTRODUCTION -->
+  <div>
+    <div class="mb-7 flex items-center gap-3 font-mono text-sm">
+      <span class="status-dot"></span>
+      <span class="opacity-75">BACKEND ENGINEER · INDONESIA</span>
+    </div>
+
+    <h1 class="max-w-2xl text-5xl font-extrabold leading-[1.05] tracking-[-0.055em] md:text-6xl lg:text-7xl">
+      Building scalable
+      <span class="text-coral"> backend systems!</span>
+    </h1>
+
+    <p class="mt-7 max-w-xl text-base leading-7 opacity-75 md:text-lg">
+      Backend Engineer specializing in fintech, payment systems, and enterprise applications. Experienced in Go, Java,
+      PHP, .NET, e-wallet solutions, payment gateways, and distributed systems.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href="#proyek"
+        class="rounded-full border-2 border-ink bg-coral px-6 py-4 font-bold text-white shadow-[4px_4px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+      >
+        Lihat proyek
+      </a>
+
+      <a
+        href="/Rizky-Ambudhi-Resume.pdf"
+        download
+        class="rounded-full border-2 border-ink bg-paper px-6 py-4 font-bold shadow-[4px_4px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+      >
+        Download CV
+      </a>
+    </div>
+  </div>
+
+  <!-- RIGHT: PROFILE + TERMINAL -->
+  <div class="flex flex-col gap-8">
+    <!-- PROFILE PHOTO -->
+    <div class="relative mx-auto w-44 sm:w-52 lg:ml-auto lg:mr-10">
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rotate-3 rounded-2xl border-2 border-ink bg-yellow"></div>
+
+      <img
+        src="/images/rambudhi.webp"
+        alt="Rizky Ambudhi Mukti"
+        class="relative aspect-square w-full -rotate-2 rounded-2xl border-2 border-ink bg-paper object-cover object-center shadow-[5px_5px_0px_#241812]"
+        style="object-position: center 25%;"
+        loading="eager"
+      />
+
+      <span class="absolute -bottom-4 -left-5 rotate-[-5deg] border-2 border-ink bg-yellow px-4 py-2 font-mono text-xs font-bold text-ink shadow-[3px_3px_0px_#241812]">
+        RAMBUDHI
+      </span>
+    </div>
+
+    <!-- BACKEND TERMINAL -->
+    <div class="rotate-[1deg] overflow-hidden rounded-2xl border-2 border-ink bg-[#241812] text-[#f4ede2] shadow-[8px_8px_0px_#241812]">
+      <div class="flex items-center gap-2 border-b border-white/10 px-5 pt-3 font-mono text-sm">
+        <button
+          type="button"
+          data-tab="profile"
+          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          aria-selected="true"
+        >
+          /profile
+        </button>
+
+        <button
+          type="button"
+          data-tab="stack"
+          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          aria-selected="false"
+        >
+          /stack
+        </button>
+
+        <button
+          type="button"
+          data-tab="status"
+          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          aria-selected="false"
+        >
+          /status
+        </button>
+      </div>
+
+      <div class="min-h-[290px] p-6 font-mono text-xs leading-7 md:text-sm">
+        <p>
+          <span class="font-bold text-[#80d6ad]">GET</span>
+          <span id="terminal-path" class="text-[#9fb9e3]">
+            {" "}
+            /api/profile
+          </span>
+          <span class="text-[#80d6ad]"> 200 OK · 38ms</span>
+        </p>
+
+        <div class="overflow-x-auto pb-8">
+          <pre id="terminal-output" class="whitespace-pre"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function highlightJSON(data: unknown): string {
+      const json = JSON.stringify(data, null, 2);
+
+      const formattedJson = json.replace(
+        /: \[\s*([\s\S]*?)\s*\]/g,
+        (_, values) => `: [${values.replace(/\s*\n\s*/g, " ").trim()}]`,
+      );
+
+      return formattedJson.replace(
+        /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|\b\d+\b/g,
+        (match, string, colon, literal) => {
+          if (string) {
+            const className = colon ? "terminal-key" : "terminal-string";
+            return `<span class="${className}">${match}</span>`;
+          }
+
+          if (literal) {
+            return `<span class="terminal-boolean">${match}</span>`;
+          }
+
+          return `<span class="terminal-number">${match}</span>`;
+        },
+      );
+    }
+
+    const terminalData = {
+      profile: {
+        path: "/api/profile",
+        output: {
+          name: "Rizky Ambudhi Mukti",
+          role: "Backend Engineer",
+          focus: ["Backend Development", "Payment Systems", "API Integration"],
+          location: "Indonesia",
+        },
+      },
+      stack: {
+        path: "/api/stack",
+        output: {
+          backend: ["Golang", "Java", "PHP", ".NET", "REST API"],
+          database: ["PostgreSQL", "Oracle", "Redis", "MongoDB"],
+          tools: ["Docker", "Kafka", "GitHub"],
+        },
+      },
+      status: {
+        path: "/api/status",
+        output: {
+          status: "available",
+          looking_for: "Permanent Opportunity",
+          work_mode: ["Remote", "Hybrid", "On-site"],
+          response: "Let's connect!",
+        },
+      },
+    };
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>(".terminal-tab");
+    const path = document.querySelector<HTMLElement>("#terminal-path");
+    const output = document.querySelector<HTMLElement>("#terminal-output");
+
+    type TerminalTab = "profile" | "stack" | "status";
+
+    function renderTerminal(tabName: TerminalTab) {
+      const data = terminalData[tabName];
+
+      if (!data || !path || !output) return;
+
+      path.textContent = ` ${data.path}`;
+      output.innerHTML = highlightJSON(data.output);
+
+      tabs.forEach((tab) => {
+        const active = tab.dataset.tab === tabName;
+
+        tab.setAttribute("aria-selected", String(active));
+        tab.classList.toggle("bg-white/10", active);
+        tab.classList.toggle("font-bold", active);
+        tab.classList.toggle("text-white", active);
+        tab.classList.toggle("text-[#9fb9e3]", !active);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const tabName = tab.dataset.tab;
+
+        if (tabName === "profile" || tabName === "stack" || tabName === "status") {
+          renderTerminal(tabName);
+        }
+      });
+    });
+
+    renderTerminal("profile");
+  </script>
+</section>
