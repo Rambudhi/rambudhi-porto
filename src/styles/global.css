@@ -105,3 +105,21 @@ html {
 .terminal-boolean {
     color: #ff9b85;
 }
+
+/* Prevent horizontal overflow on mobile */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-width: 0;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}

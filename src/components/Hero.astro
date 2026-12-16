@@ -1,25 +1,28 @@
-<section id="top" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2">
+<section
+  id="top"
+  class="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-10 overflow-x-hidden px-4 py-10 sm:gap-12 sm:px-6 sm:py-14 md:px-8 md:py-20 lg:grid-cols-2 lg:gap-14 lg:py-24"
+>
   <!-- LEFT: INTRODUCTION -->
-  <div>
-    <div class="mb-7 flex items-center gap-3 font-mono text-sm">
+  <div class="min-w-0">
+    <div class="mb-5 flex items-center gap-3 font-mono text-[11px] sm:mb-7 sm:text-sm">
       <span class="status-dot"></span>
       <span class="opacity-75">BACKEND ENGINEER · INDONESIA</span>
     </div>
 
-    <h1 class="max-w-2xl text-5xl font-extrabold leading-[1.05] tracking-[-0.055em] md:text-6xl lg:text-7xl">
+    <h1 class="w-full min-w-0 max-w-2xl text-[clamp(2.15rem,10vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.055em] [overflow-wrap:anywhere] sm:text-5xl md:text-6xl lg:text-7xl">
       Building scalable
       <span class="text-coral"> backend systems!</span>
     </h1>
 
-    <p class="mt-7 max-w-xl text-base leading-7 opacity-75 md:text-lg">
+    <p class="mt-5 max-w-xl text-sm leading-6 opacity-75 sm:mt-7 sm:text-base sm:leading-7 md:text-lg">
       Backend Engineer specializing in fintech, payment systems, and enterprise applications. Experienced in Go, Java,
       PHP, .NET, e-wallet solutions, payment gateways, and distributed systems.
     </p>
 
-    <div class="mt-8 flex flex-wrap gap-4">
+    <div class="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
       <a
         href="#proyek"
-        class="rounded-full border-2 border-ink bg-coral px-6 py-4 font-bold text-white shadow-[4px_4px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+        class="rounded-full border-2 border-ink bg-coral px-5 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none sm:px-6 sm:py-4 sm:text-base"
       >
         Lihat proyek
       </a>
@@ -27,7 +30,7 @@
       <a
         href="/Rizky-Ambudhi-Resume.pdf"
         download
-        class="rounded-full border-2 border-ink bg-paper px-6 py-4 font-bold shadow-[4px_4px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+        class="rounded-full border-2 border-ink bg-paper px-5 py-3 text-sm font-bold shadow-[3px_3px_0px_#241812] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none sm:px-6 sm:py-4 sm:text-base"
       >
         Download CV
       </a>
@@ -35,31 +38,31 @@
   </div>
 
   <!-- RIGHT: PROFILE + TERMINAL -->
-  <div class="flex flex-col gap-8">
+  <div class="flex min-w-0 flex-col gap-8">
     <!-- PROFILE PHOTO -->
-    <div class="relative mx-auto w-44 sm:w-52 lg:ml-auto lg:mr-10">
-      <div class="absolute inset-0 translate-x-3 translate-y-3 rotate-3 rounded-2xl border-2 border-ink bg-yellow"></div>
+    <div class="relative mx-auto w-36 sm:w-44 md:w-52 lg:ml-auto lg:mr-10">
+      <div class="absolute inset-0 translate-x-2 translate-y-2 rotate-3 rounded-2xl border-2 border-ink bg-yellow sm:translate-x-3 sm:translate-y-3"></div>
 
       <img
         src="/images/rambudhi.webp"
         alt="Rizky Ambudhi Mukti"
-        class="relative aspect-square w-full -rotate-2 rounded-2xl border-2 border-ink bg-paper object-cover object-center shadow-[5px_5px_0px_#241812]"
+        class="relative aspect-square w-full -rotate-2 rounded-2xl border-2 border-ink bg-paper object-cover object-center shadow-[4px_4px_0px_#241812] sm:shadow-[5px_5px_0px_#241812]"
         style="object-position: center 25%;"
         loading="eager"
       />
 
-      <span class="absolute -bottom-4 -left-5 rotate-[-5deg] border-2 border-ink bg-yellow px-4 py-2 font-mono text-xs font-bold text-ink shadow-[3px_3px_0px_#241812]">
+      <span class="absolute -bottom-3 -left-3 rotate-[-5deg] border-2 border-ink bg-yellow px-3 py-1.5 font-mono text-[10px] font-bold text-ink shadow-[3px_3px_0px_#241812] sm:-bottom-4 sm:-left-5 sm:px-4 sm:py-2 sm:text-xs">
         RAMBUDHI
       </span>
     </div>
 
     <!-- BACKEND TERMINAL -->
-    <div class="rotate-[1deg] overflow-hidden rounded-2xl border-2 border-ink bg-[#241812] text-[#f4ede2] shadow-[8px_8px_0px_#241812]">
-      <div class="flex items-center gap-2 border-b border-white/10 px-5 pt-3 font-mono text-sm">
+    <div class="min-w-0 rotate-[0.5deg] overflow-hidden rounded-xl border-2 border-ink bg-[#241812] text-[#f4ede2] shadow-[5px_5px_0px_#241812] sm:rotate-[1deg] sm:rounded-2xl sm:shadow-[8px_8px_0px_#241812]">
+      <div class="flex items-center gap-1 overflow-x-auto border-b border-white/10 px-2 pt-2 font-mono text-xs sm:gap-2 sm:px-5 sm:pt-3 sm:text-sm">
         <button
           type="button"
           data-tab="profile"
-          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          class="terminal-tab shrink-0 rounded-t-lg px-3 py-2 text-[#9fb9e3] transition hover:bg-white/10 sm:py-3"
           aria-selected="true"
         >
           /profile
@@ -68,7 +71,7 @@
         <button
           type="button"
           data-tab="stack"
-          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          class="terminal-tab shrink-0 rounded-t-lg px-3 py-2 text-[#9fb9e3] transition hover:bg-white/10 sm:py-3"
           aria-selected="false"
         >
           /stack
@@ -77,15 +80,15 @@
         <button
           type="button"
           data-tab="status"
-          class="terminal-tab rounded-t-lg px-3 py-3 text-[#9fb9e3] transition hover:bg-white/10"
+          class="terminal-tab shrink-0 rounded-t-lg px-3 py-2 text-[#9fb9e3] transition hover:bg-white/10 sm:py-3"
           aria-selected="false"
         >
           /status
         </button>
       </div>
 
-      <div class="min-h-[290px] p-6 font-mono text-xs leading-7 md:text-sm">
-        <p>
+      <div class="min-h-[230px] p-4 font-mono text-[10px] leading-6 sm:min-h-[270px] sm:p-6 sm:text-xs sm:leading-7 md:text-sm">
+        <p class="whitespace-nowrap">
           <span class="font-bold text-[#80d6ad]">GET</span>
           <span id="terminal-path" class="text-[#9fb9e3]">
             {" "}
@@ -94,8 +97,8 @@
           <span class="text-[#80d6ad]"> 200 OK · 38ms</span>
         </p>
 
-        <div class="overflow-x-auto pb-8">
-          <pre id="terminal-output" class="whitespace-pre"></pre>
+        <div class="overflow-x-auto pb-4">
+          <pre id="terminal-output" class="whitespace-pre text-[10px] sm:text-xs md:text-sm"></pre>
         </div>
       </div>
     </div>
