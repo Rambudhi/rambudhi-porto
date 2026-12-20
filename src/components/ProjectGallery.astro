@@ -15,11 +15,11 @@ const { id, projects } = Astro.props;
 
 <div id={id} class="project-gallery">
   <!-- Project Thumbnails -->
-  <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-5">
     {projects.map((project) => (
       <button
         type="button"
-        class="project-thumb group text-left"
+        class="project-thumb group w-full min-w-0 text-left"
         data-images={JSON.stringify(project.images)}
         data-title={project.title}
         data-description={project.description}
@@ -29,8 +29,9 @@ const { id, projects } = Astro.props;
           <img src={project.images[0]} alt={project.title} class="aspect-[5/4] w-full object-cover" loading="lazy" />
         </div>
 
-        <span class="mt-2 block text-xs font-bold">{project.title}</span>
-        <span class="text-[10px] opacity-60">{project.images.length} screenshots</span>
+        <span class="mt-2 block text-xs font-bold leading-4">{project.title}</span>
+
+        <span class="mt-1 block text-[10px] opacity-60">{project.images.length} screenshots</span>
       </button>
     ))}
   </div>
