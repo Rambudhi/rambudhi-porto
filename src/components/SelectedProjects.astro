@@ -11,6 +11,18 @@ const projects = [
     image: "/images/projects/selected/ngobrolsamatian.webp",
     link: "https://ngobrolsamatian-six.vercel.app",
   },
+  {
+    number: "02",
+    name: "Alurya",
+    category: "Finance Tracker",
+    company: "Personal Project",
+    description:
+      "A personal finance management application to track income, expenses, and monitor financial activities through interactive dashboards and charts. Built as a Progressive Web App (PWA).",
+    technologies: ["Astro", "React", "TypeScript", "Tailwind CSS", "PWA", "Chart.js"],
+    color: "bg-[#f4d35e]",
+    image: "/images/projects/selected/home-alurya.webp",
+    link: "https://lynk.id/rambudhi/e6ndmk0292gg",
+  },
 ];
 ---
 
@@ -26,7 +38,7 @@ const projects = [
       </p>
     </div>
     <span class="w-fit border-2 border-ink bg-[#f4d35e] px-4 py-2 font-mono text-sm font-bold shadow-[3px_3px_0px_#241812]">
-      01 SELECTED PROJECTS
+      {String(projects.length).padStart(2, "0")} SELECTED PROJECTS
     </span>
   </div>
 
